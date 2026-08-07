@@ -1350,7 +1350,7 @@ export default function GamesPage() {
       str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
     const isLivia = normalize(user.name).includes("livia");
-    const otherUser = couple.users?.find(u => u.id !== user.id) || null;
+    const otherUser = (couple as any)?.users?.find((u: any) => u.id !== user.id) || null;
 
     if (isLivia) {
       return { userLivia: user, userGustavo: otherUser };

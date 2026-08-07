@@ -356,7 +356,7 @@ export default function Dashboard() {
       {activeAlerts.length > 0 && (
         <section className="flex flex-col gap-3">
           {activeAlerts.map((alertItem: any) => {
-            const partnerName = couple.users?.find((u: any) => u.id === alertItem.senderId)?.name || "Seu amor";
+            const partnerName = (couple as any)?.users?.find((u: any) => u.id === alertItem.senderId)?.name || "Seu amor";
             
             let alertBg = "from-red-950/40 to-pink-950/40 border-[var(--color-love-neon)] shadow-[0_0_15px_rgba(244,63,94,0.3)]";
             let alertText = "text-pink-400";
