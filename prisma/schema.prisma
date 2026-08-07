@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  avatarUrl     String?
+  coupleId      String?  
+  couple        Couple?  @relation(fields: [coupleId], references: [id])
+  personalXp    Int      @default(0) 
+  lastSpinDate  DateTime?
+  wishes        Wish[]
+  loveCoins     Int      @default(100)
+}
+
+model Couple {
+  id            String   @id @default(uuid())
+  users         User[]
+  level         Int      @default(1)
+  jointXp       Int      @default(0) 
+  loveCoins     Int      @default(0) 
+  streakDays    Int      @default(0)
+  lastActivity  DateTime @default(now())
+  lastSpinDate  DateTime?
+  
+  missions      UserMission[]
+  rewards       Reward[]
+  wishes        Wish[]
+  secretMessages SecretMessage[]
+  alerts        CoupleAlert[]
+}
+
+model Wish {
+  id        String   @id @default(uuid())
+  coupleId  String
+  couple    Couple   @relation(fields: [coupleId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  text      String
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Mission {
+  id            String   @id @default(uuid())
+  title         String
+  description   String
+  xpReward      Int
+  coinReward    Int
+  category      String   
+  difficulty    String   
+  rarity        String   
+  
+  userMissions  UserMission[]
+}
+
+model UserMission {
+  id            String   @id @default(uuid())
+  coupleId      String
+  couple        Couple   @relation(fields: [coupleId], references: [id])
+  missionId     String
+  mission       Mission  @relation(fields: [missionId], references: [id])
+  status        String   // ACTIVE, COMPLETED, PENDING_APPROVAL
+  completedBy   String   
+  completedAt   DateTime?
+}
+
+model Reward {
+  id            String   @id @default(uuid())
+  coupleId      String
+  couple        Couple   @relation(fields: [coupleId], references: [id])
+  title         String
+  description   String?
+  price         Int
+  xp            Int      @default(0)
+  rarity        String   @default("COMMON") // COMMON, RARE, EPIC
+  isRedeemed    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model SecretMessage {
+  id            String   @id @default(uuid())
+  coupleId      String
+  couple        Couple   @relation(fields: [coupleId], references: [id])
+  senderId      String
+  text          String
+  mediaUrl      String?
+  scheduledFor  DateTime?
+  isViewed      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model CoupleAlert {
+  id            String   @id @default(uuid())
+  coupleId      String
+  couple        Couple   @relation(fields: [coupleId], references: [id])
+  senderId      String
+  type          String   // grude, carinho, devil, massagem, fome, saudade, dr
+  isResolved    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
