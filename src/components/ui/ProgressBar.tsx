@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 interface ProgressBarProps {
   progress: number; // 0 to 100
   colorClass?: string;
+  height?: number;
+  color?: string;
   style?: React.CSSProperties;
 }
 

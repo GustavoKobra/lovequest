@@ -20,6 +20,7 @@ interface CoupleData {
   loveCoins: number;
   streakDays: number;
   lastSpinDate?: Date | string | null;
+  users?: any[];
 }
 
 interface AuthContextType {

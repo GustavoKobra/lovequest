@@ -1245,7 +1245,7 @@ interface DbWish {
 
 export default function GamesPage() {
   const { user, couple, refreshAuth, loading: authLoading } = useAuth();
-  const [activeGame, setActiveGame] = useState<"menu" | "roleta" | "date" | "dados" | "truthOrDare" | "desejos" | "quiz" | "slots">("menu");
+  const [activeGame, setActiveGame] = useState<"menu" | "board" | "roleta" | "date" | "dados" | "truthOrDare" | "desejos" | "quiz" | "slots">("menu");
   const [dailyPrizes, setDailyPrizes] = useState<PrizeItem[]>([]);
 
   // Roulette States
@@ -1766,7 +1766,7 @@ export default function GamesPage() {
             </GlassCard>
 
             {/* 4. Verdade ou Consequência */}
-            <GlassCard onClick={() => setActiveGame("truthOrDare")} className="flex flex-col items-center justify-between p-8 text-center cursor-pointer hover:scale-[1.02] transition-transform" glowColor="cyan">
+            <GlassCard onClick={() => setActiveGame("truthOrDare")} className="flex flex-col items-center justify-between p-8 text-center cursor-pointer hover:scale-[1.02] transition-transform" glowColor="purple">
               <div className="w-16 h-16 rounded-full bg-cyan-500/20 flex items-center justify-center mb-4">
                 <HelpCircle size={36} className="text-cyan-400" />
               </div>
